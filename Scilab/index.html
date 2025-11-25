@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci Lab Reserve - Login</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <div class="main-shell">
+        <div class="branding">
+            <h1>Sci Lab<br>Reserve<br>System</h1>
+            <p>Manage your laboratory reservations efficiently. Login to access your dashboard.</p>
+        </div>
+        
+        <div class="login-card">
+            <div class="login-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <h2>WELCOME</h2>
+            <form id="login-form">
+                <div class="input-field">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                
+                <div class="input-field">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                
+                <div class="input-field">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <select name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                    </select>
+                </div>
+                
+                <div class="helper-row">
+                    <label style="color: white; font-size: 0.85rem;">
+                        <input type="checkbox" name="remember" style="margin-right: 0.5rem;"> Remember me
+                    </label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="primary">LOG IN</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="assets/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Reservation - Sci Lab Reserve</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        body {
+            display: block;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-gradient-end), var(--primary-gradient-start));
+            color: white;
+            padding: 2rem 1.25rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .page-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .reservation-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gradient-end);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        
+        button.secondary {
+            border: 2px solid var(--primary-gradient-end);
+            background: white;
+            color: var(--primary-gradient-end);
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        button.secondary:hover {
+            background: var(--primary-gradient-end);
+            color: white;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary-gradient-end);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-box p {
+            margin: 0;
+            color: #1565c0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="page-shell" style="padding: 0;">
+            <h1>New Reservation</h1>
+            <p style="margin: 0.5rem 0 0; opacity: 0.9;">Book a laboratory for your research or experiments</p>
+        </div>
+    </div>
+    
+    <div class="page-shell">
+        <nav class="global-nav">
+            <a href="index.html">Logout</a>
+            <a href="teacher.html">Teacher Dashboard</a>
+            <a href="student.html">Student Dashboard</a>
+        </nav>
+        
+        <div class="card">
+            <div class="info-box">
+                <p><strong>Note:</strong> Please fill in all required fields. Reservations are subject to teacher approval.</p>
+            </div>
+            
+            <form id="reservation-form" class="reservation-form">
+                <div class="form-group">
+                    <label for="lab">Laboratory *</label>
+                    <select id="lab" name="lab" required>
+                        <option value="">Select Laboratory</option>
+                        <option value="Chemistry Lab A">Chemistry Lab A</option>
+                        <option value="Chemistry Lab B">Chemistry Lab B</option>
+                        <option value="Physics Lab A">Physics Lab A</option>
+                        <option value="Physics Lab B">Physics Lab B</option>
+                        <option value="Biology Lab A">Biology Lab A</option>
+                        <option value="Biology Lab B">Biology Lab B</option>
+                        <option value="Computer Lab A">Computer Lab A</option>
+                        <option value="Computer Lab B">Computer Lab B</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Date *</label>
+                    <input type="date" id="date" name="date" required min="">
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Time Slot *</label>
+                    <select id="time" name="time" required>
+                        <option value="">Select Time</option>
+                        <option value="08:00 - 10:00">08:00 AM - 10:00 AM</option>
+                        <option value="10:00 - 12:00">10:00 AM - 12:00 PM</option>
+                        <option value="12:00 - 14:00">12:00 PM - 2:00 PM</option>
+                        <option value="14:00 - 16:00">2:00 PM - 4:00 PM</option>
+                        <option value="16:00 - 18:00">4:00 PM - 6:00 PM</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="duration">Duration (hours) *</label>
+                    <select id="duration" name="duration" required>
+                        <option value="1">1 hour</option>
+                        <option value="2" selected>2 hours</option>
+                        <option value="3">3 hours</option>
+                        <option value="4">4 hours</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="purpose">Purpose / Experiment Description *</label>
+                    <textarea id="purpose" name="purpose" placeholder="Describe the purpose of your reservation, experiment details, or research objectives..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="equipment">Special Equipment Needed</label>
+                    <input type="text" id="equipment" name="equipment" placeholder="e.g., Microscope, Oscilloscope, etc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="participants">Number of Participants</label>
+                    <input type="number" id="participants" name="participants" min="1" max="30" value="1">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="secondary" onclick="window.history.back()">Cancel</button>
+                    <button type="submit" class="primary">Submit Reservation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="assets/script.js"></script>
+    <script>
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        
+        // Set default date to today
+        dateInput.value = today;
+    </script>
+</body>
+</html>
+
